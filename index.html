@@ -3,23 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Himanshu Kumar Suman — Systems Engineer</title>
+    <title>Himanshu Kumar Suman — System Software Engineer</title>
     <meta
       name="description"
-      content="Projects by Himanshu Kumar Suman in kernel development, AI inference, and distributed systems."
+      content="Himanshu Kumar Suman — System Software Engineer at IBM India Software Labs building Linux kernel components, CUDA/HIP AI inference engines, and distributed storage systems."
     />
+    <meta name="theme-color" content="#07080a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Himanshu Kumar Suman — System Software Engineer" />
+    <meta
+      property="og:description"
+      content="Linux kernel components, CUDA/HIP LLM inference engines, and distributed storage systems. System Software Engineer at IBM India Software Labs."
+    />
+    <meta property="og:image" content="/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Himanshu Kumar Suman — System Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Linux kernel components, CUDA/HIP LLM inference engines, and distributed storage systems."
+    />
+    <meta name="twitter:image" content="/og-card.png" />
     <link rel="icon" href="/mark.svg" />
   </head>
   <body id="overview">
     <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
       <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
       <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7" /></symbol>
       <symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8" /></symbol>
       <symbol id="layers" viewBox="0 0 24 24">
         <path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" />
       </symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
       <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.5M3 4v7h7" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11 4.9" />
+        <path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1L13 19.1" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96M3 9h4v12H3zm7 0h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06C21.65 8.58 22 11.2 22 14.6V21h-4v-5.65c0-1.35-.03-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98V21h-4z"
+        />
+      </symbol>
       <symbol id="gh" viewBox="0 0 24 24">
         <path
           fill="currentColor"
@@ -28,99 +66,287 @@
         />
       </symbol>
     </svg>
+
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#overview"><img src="/mark.svg" alt="" />HKS</a>
-        <nav><a href="#overview">Overview</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
-        <a class="github" href="https://github.com/Himanshu4432" aria-label="GitHub profile"
-          ><svg><use href="#gh" /></svg><span>GitHub</span><svg><use href="#external" /></svg
-        ></a>
+        <a class="brand" href="#overview" aria-label="Himanshu Kumar Suman home">
+          <img src="/mark.svg" alt="" />
+          <span>HKS</span>
+        </a>
+        <nav aria-label="Primary">
+          <span class="nav-pill" aria-hidden="true"></span>
+          <a href="#overview">Overview</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            id="header-terminal"
+            class="cmd-trigger"
+            aria-haspopup="dialog"
+            aria-label="Open portfolio terminal"
+            title="Open terminal (/ or Ctrl+K)"
+          >
+            <svg aria-hidden="true"><use href="#terminal" /></svg>
+            <kbd id="cmd-kbd">Ctrl K</kbd>
+          </button>
+          <a
+            class="github"
+            href="https://github.com/Himanshu4432"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub profile"
+          >
+            <svg aria-hidden="true"><use href="#gh" /></svg>
+            <span>GitHub</span>
+            <svg aria-hidden="true"><use href="#external" /></svg>
+          </a>
+        </div>
       </div>
-      <div id="progress"></div>
+      <div id="progress" aria-hidden="true"></div>
     </header>
+
     <main>
       <section class="hero">
+        <div class="hero-ambient" aria-hidden="true"></div>
         <div class="wrap intro">
           <div class="copy">
-            <div class="eyebrow">Systems Engineer</div>
+            <div class="eyebrow">System Software Engineer</div>
             <h1>Himanshu<br />Kumar Suman<span>.</span></h1>
-            <p>I build Linux kernel components, AI inference engines, and distributed storage systems.</p>
+            <p>
+              I build Linux kernel components, AI inference engines, and distributed storage systems—profiling
+              production C++ and GPU workloads down to the bottleneck.
+            </p>
             <div class="actions">
-              <a class="cta" href="#projects"
-                >Explore projects <svg><use href="#right" /></svg
-              ></a>
+              <a class="cta" href="#projects">
+                Explore projects <svg aria-hidden="true"><use href="#right" /></svg>
+              </a>
               <button id="launch" aria-haspopup="dialog" aria-keyshortcuts="/">
-                <svg><use href="#terminal" /></svg>Terminal <kbd>/</kbd>
+                <svg aria-hidden="true"><use href="#terminal" /></svg>
+                <span>Terminal</span>
+                <kbd>/</kbd>
+              </button>
+              <button
+                class="copy-email hero-email"
+                type="button"
+                data-email="iamhimanshu2002@gmail.com"
+                aria-label="Copy email address iamhimanshu2002@gmail.com"
+                title="Copy iamhimanshu2002@gmail.com"
+              >
+                <svg class="icon-copy" aria-hidden="true"><use href="#mail" /></svg>
+                <svg class="icon-check" aria-hidden="true"><use href="#check" /></svg>
+                <span class="copy-label">Copy email</span>
               </button>
             </div>
           </div>
-          <figure aria-label="Interactive processor">
+
+          <figure aria-label="Interactive 3D processor">
             <div class="circuit" aria-hidden="true"></div>
             <canvas
               id="processor"
               tabindex="0"
               aria-label="3D processor. Drag or use arrow keys to rotate. Press Enter to assemble or separate its layers."
             ></canvas>
+            <div class="chip-callouts" aria-hidden="true">
+              <div class="callout callout-lid">
+                <span class="callout-line"></span>
+                <span class="callout-tag"><b>01</b> IHS · Interface</span>
+              </div>
+              <div class="callout callout-die">
+                <span class="callout-line"></span>
+                <span class="callout-tag"><b>02</b> DIE · CUDA / Kernel</span>
+              </div>
+              <div class="callout callout-board">
+                <span class="callout-line"></span>
+                <span class="callout-tag"><b>03</b> PKG · Storage &amp; I/O</span>
+              </div>
+            </div>
             <figcaption>
-              <span class="drag"
-                ><svg viewBox="0 0 24 24">
-                  <path d="m8 5 4-4 4 4m-4-4v22m-4-4 4 4 4-4M5 8l-4 4 4 4m-4-4h22m-4-4 4 4-4 4" /></svg
-                >Drag to rotate</span
-              >
+              <span class="drag">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m8 5 4-4 4 4m-4-4v22m-4-4 4 4 4-4M5 8l-4 4 4 4m-4-4h22m-4-4 4 4-4 4" />
+                </svg>
+                <span id="chip-readout">Drag to rotate</span>
+              </span>
               <button id="assemble">
-                <svg><use href="#layers" /></svg><span>Assemble</span>
+                <svg aria-hidden="true"><use href="#layers" /></svg><span>Assemble</span>
               </button>
               <button id="reset-view" title="Reset view" aria-label="Reset processor view">
-                <svg><use href="#reset" /></svg>
+                <svg aria-hidden="true"><use href="#reset" /></svg>
               </button>
             </figcaption>
           </figure>
         </div>
-      </section>
-      <section id="projects" class="wrap section">
-        <div class="heading">
-          <h2>Selected projects</h2>
-          <div class="views">
-            <button aria-label="Grid view" aria-pressed="true">
-              <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
-            </button>
-            <button aria-label="List view" aria-pressed="false">
-              <svg viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" /></svg>
+
+        <div class="telemetry-strip">
+          <div class="wrap telemetry-inner">
+            <span class="telemetry-item telemetry-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="telemetry-full">IBM INDIA SOFTWARE LABS // SYSTEMS PERFORMANCE · BENGALURU</span>
+              <span class="telemetry-short">IBM SOFTWARE LABS · BENGALURU</span>
+            </span>
+            <span class="telemetry-item telemetry-stack">C++ · CUDA · LINUX · eBPF · GO</span>
+            <button id="telemetry-shell" class="telemetry-item telemetry-cmd" type="button">
+              <span>SHELL</span>
+              <kbd>/</kbd>
             </button>
           </div>
         </div>
-        <div id="cards"></div>
       </section>
-      <section id="about" class="wrap section">
-        <div>
+
+      <section id="projects" class="wrap section reveal">
+        <div class="heading">
+          <div class="heading-title">
+            <h2>Selected projects</h2>
+            <span id="project-count" class="count-badge" aria-live="polite">05 / 05</span>
+          </div>
+          <div class="heading-controls">
+            <div class="filters" role="group" aria-label="Filter projects by domain">
+              <button data-filter="all" aria-pressed="true">All</button>
+              <button data-filter="systems" aria-pressed="false">Systems</button>
+              <button data-filter="ai" aria-pressed="false">AI</button>
+              <button data-filter="tools" aria-pressed="false">Apps &amp; Tools</button>
+            </div>
+            <div class="views" role="group" aria-label="Project layout">
+              <button aria-label="Grid view" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+                </svg>
+              </button>
+              <button aria-label="List view" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="cards">
+          <noscript>
+            <ul class="static-projects">
+              <li>
+                <a href="https://github.com/Himanshu4432/Inferloom">Inferloom (AI inference)</a> — C++/CUDA LLM
+                inference engine with custom GPU kernels, dynamic batching, and three-tier KV cache (1.6×
+                throughput, −23% p95 TTFT, −31% KV memory).
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/KVM-OP-TEE-Bridge">KVM OP-TEE Bridge (Linux kernel)</a>
+                — Bridge enabling ARM64 virtual machines to call trusted applications through KVM.
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/kraken-fs">KrakenFS (Storage)</a> — Distributed object
+                storage packing small files into append-only volumes with concurrent I/O locking.
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/kubectl-ai">kubectl-ai (Developer tools)</a> — Automated
+                Kubernetes workload diagnostics cutting collection time by 44%.
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/FitQuest">FitQuest (Mobile)</a> — Kotlin/Android health
+                app tracking activity, hydration, and daily routines.
+              </li>
+            </ul>
+          </noscript>
+        </div>
+      </section>
+
+      <section id="about" class="wrap section reveal">
+        <div class="about-copy">
           <h2>About me</h2>
           <p>
-            I’m Himanshu. My favorite part of systems engineering is figuring out where the time goes. When a
-            request takes longer than expected, I like to follow it through the stack and see where it waits,
-            what gets copied, and which work could run in parallel.
+            I’m Himanshu, a System Software Engineer at <strong>IBM India Software Labs</strong> in Bengaluru. My
+            favorite part of systems engineering is figuring out where the time goes—following a slow request
+            through the stack to see where it waits, what gets copied, and which work can run in parallel.
           </p>
           <p>
-            My background is in Linux, networking, and distributed infrastructure. I use tracing and profiling
-            to understand how those systems behave under load. That same curiosity drew me to GPU programming
-            and AI inference.
+            My work spans Linux kernel tracing, C++ performance profiling, high-throughput networking, and
+            distributed storage. That same curiosity drew me to GPU kernels and AI inference—one question behind
+            <button id="about-project" type="button">Inferloom</button> is keeping a GPU busy on a long prompt
+            while an active chat waits for its next token.
           </p>
-          <p>
-            One question behind <button id="about-project">Inferloom</button> is how to keep a GPU busy
-            processing a long prompt while someone else is waiting for their next token. Try changing the
-            chunk size to see how that trade-off works.
-          </p>
-          <a href="https://github.com/Himanshu4432?tab=repositories"
-            >All repositories <svg><use href="#external" /></svg
-          ></a>
+
+          <div class="timeline-block" aria-label="Experience and education">
+            <div class="timeline-row">
+              <div class="timeline-head">
+                <strong>IBM India Software Labs</strong>
+                <span>Jul 2025 – Present</span>
+              </div>
+              <div class="timeline-role">System Software Engineer · Systems Performance &amp; Endpoint Core</div>
+              <div class="timeline-stats">
+                <span>Kernel &amp; stack profiling</span>
+                <span>Event ingestion pipelines</span>
+                <span>SQLCipher WAL &amp; mTLS</span>
+              </div>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-head">
+                <strong>IBM India Software Labs</strong>
+                <span>Jan – Jul 2025</span>
+              </div>
+              <div class="timeline-role">Software Engineer Intern · High-Throughput Networking (Linux/C++)</div>
+              <div class="timeline-stats">
+                <span>Boost.Asio TLS proxy</span>
+                <span>perf &amp; strace profiling</span>
+                <span>Suricata</span>
+              </div>
+            </div>
+            <div class="timeline-row timeline-edu">
+              <div class="timeline-head">
+                <strong>PES University, Bengaluru</strong>
+              </div>
+              <div class="timeline-role">B.Tech in Computer Science and Engineering</div>
+            </div>
+          </div>
+
+          <div class="connect-bar" aria-label="Contact and links">
+            <button
+              class="connect-btn copy-email"
+              type="button"
+              data-email="iamhimanshu2002@gmail.com"
+              aria-label="Copy email iamhimanshu2002@gmail.com"
+            >
+              <svg class="icon-copy" aria-hidden="true"><use href="#copy" /></svg>
+              <svg class="icon-check" aria-hidden="true"><use href="#check" /></svg>
+              <span class="copy-label">iamhimanshu2002@gmail.com</span>
+            </button>
+            <a
+              class="connect-btn"
+              href="https://www.linkedin.com/in/himanshu-kumar-suman-b4430818b"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg aria-hidden="true"><use href="#linkedin" /></svg>
+              <span>LinkedIn</span>
+              <svg class="ext" aria-hidden="true"><use href="#external" /></svg>
+            </a>
+            <a
+              class="connect-btn"
+              href="https://github.com/Himanshu4432?tab=repositories"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg aria-hidden="true"><use href="#gh" /></svg>
+              <span>All repos</span>
+              <svg class="ext" aria-hidden="true"><use href="#external" /></svg>
+            </a>
+          </div>
         </div>
+
         <section class="lab" aria-labelledby="lab-title">
+          <div class="lab-top">
+            <span class="lab-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              INTERACTIVE TRACE
+            </span>
+            <button id="replay" type="button">
+              <svg aria-hidden="true"><use href="#reset" /></svg> Replay
+            </button>
+          </div>
           <div class="lab-heading">
             <h3 id="lab-title">
-              <svg viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5" /></svg> Inference scheduler
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h5l4-9 4 18 4-9h5" /></svg>
+              Inference scheduler
             </h3>
-            <button id="replay">
-              <svg><use href="#reset" /></svg> Replay
-            </button>
           </div>
           <p>
             Each step processes one prompt block or generates one chat token. Choose how many blocks run
@@ -128,42 +354,114 @@
           </p>
           <div class="sizes" role="group" aria-label="Blocks per chunk">
             <span>Chunk size</span>
-            <button>1</button><button aria-pressed="true">2</button><button>4</button><button>8</button>
+            <div class="size-pills">
+              <button type="button">1</button>
+              <button type="button" aria-pressed="true">2</button>
+              <button type="button">4</button>
+              <button type="button">8</button>
+            </div>
           </div>
-          <div id="timeline" aria-hidden="true"></div>
-          <output id="result" aria-live="polite"></output>
-          <small>Illustrative schedule · No timing data</small>
+          <div class="trace-board">
+            <div id="timeline"></div>
+            <div id="slot-inspect" class="slot-inspect" aria-hidden="true">
+              Hover any slot to inspect scheduling decision
+            </div>
+          </div>
+          <div id="lab-metrics" class="lab-metrics" aria-hidden="true"></div>
+          <output id="result" class="sr-only" aria-live="polite"></output>
+          <small>Illustrative serial schedule · Work units, not wall-clock time</small>
         </section>
       </section>
     </main>
-    <footer class="wrap">© Himanshu Kumar Suman <a href="#overview">Back to top ↑</a></footer>
+
+    <footer class="wrap">
+      <div class="footer-brand">
+        <img src="/mark.svg" alt="" />
+        <div>
+          <strong>Himanshu Kumar Suman</strong>
+          <span>Systems Performance · Bengaluru, India</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <button
+          class="copy-email"
+          type="button"
+          data-email="iamhimanshu2002@gmail.com"
+          aria-label="Copy email address"
+        >
+          <svg class="icon-copy" aria-hidden="true"><use href="#mail" /></svg>
+          <svg class="icon-check" aria-hidden="true"><use href="#check" /></svg>
+          <span class="copy-label">Email</span>
+        </button>
+        <a
+          href="https://www.linkedin.com/in/himanshu-kumar-suman-b4430818b"
+          target="_blank"
+          rel="noreferrer"
+        >
+          LinkedIn <svg aria-hidden="true"><use href="#external" /></svg>
+        </a>
+        <a href="https://github.com/Himanshu4432" target="_blank" rel="noreferrer">
+          GitHub <svg aria-hidden="true"><use href="#external" /></svg>
+        </a>
+        <button id="footer-terminal" type="button">Terminal</button>
+        <a class="to-top" href="#overview">Back to top ↑</a>
+      </div>
+    </footer>
+
     <dialog id="details" aria-labelledby="project-title">
       <div class="dialog-bar">
-        <span id="category"></span>
-        <button class="close" aria-label="Close project">
-          <svg><use href="#close" /></svg>
-        </button>
+        <div class="dialog-meta">
+          <span id="category"></span>
+          <div id="modal-tags" class="tags modal-tags"></div>
+        </div>
+        <div class="dialog-tools">
+          <button
+            id="copy-project-link"
+            class="icon-btn"
+            type="button"
+            aria-label="Copy direct link to project"
+            title="Copy direct link"
+          >
+            <svg class="icon-copy" aria-hidden="true"><use href="#link" /></svg>
+            <svg class="icon-check" aria-hidden="true"><use href="#check" /></svg>
+          </button>
+          <button class="close" aria-label="Close project" title="Close (Esc)">
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
       </div>
       <div id="walkthrough"></div>
       <div class="dialog-actions">
-        <a id="source" class="github"
-          ><svg><use href="#gh" /></svg>View source<svg><use href="#external" /></svg
-        ></a>
-        <button id="next">
-          Next project <svg><use href="#right" /></svg>
-        </button>
+        <a id="source" class="github" target="_blank" rel="noreferrer">
+          <svg aria-hidden="true"><use href="#gh" /></svg>
+          <span>View source</span>
+          <svg aria-hidden="true"><use href="#external" /></svg>
+        </a>
+        <span class="dialog-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> steps</span>
+        <div class="dialog-nav">
+          <button id="prev" type="button" aria-label="Previous project" title="Previous project">
+            <svg aria-hidden="true"><use href="#left" /></svg>
+          </button>
+          <button id="next" type="button">
+            <span>Next project</span>
+            <svg aria-hidden="true"><use href="#right" /></svg>
+          </button>
+        </div>
       </div>
     </dialog>
+
     <dialog id="console" aria-labelledby="console-title">
       <div class="dialog-bar">
-        <span id="console-title"
-          ><svg><use href="#terminal" /></svg> Portfolio terminal</span
-        >
-        <button class="close" aria-label="Close terminal">
-          <svg><use href="#close" /></svg>
+        <span id="console-title">
+          <svg aria-hidden="true"><use href="#terminal" /></svg>
+          <span>Portfolio terminal</span>
+          <span class="console-badge">LOCAL</span>
+        </span>
+        <button class="close" aria-label="Close terminal" title="Close (Esc)">
+          <svg aria-hidden="true"><use href="#close" /></svg>
         </button>
       </div>
-      <div id="history" role="log"></div>
+      <div id="history" role="log" aria-live="polite"></div>
       <form id="prompt">
         <label for="command">hks:~$</label>
         <input
@@ -172,15 +470,16 @@
           autocomplete="off"
           spellcheck="false"
           autocapitalize="off"
-          placeholder="Type help or choose a command"
+          placeholder="Type help, sysinfo, exp, or contact"
           aria-label="Portfolio command"
         />
         <button aria-label="Run command">
-          <svg><use href="#right" /></svg>
+          <svg aria-hidden="true"><use href="#right" /></svg>
         </button>
       </form>
       <div id="suggestions" aria-label="Suggested commands"></div>
     </dialog>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>

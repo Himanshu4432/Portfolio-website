@@ -132,23 +132,61 @@ export function textures(makeCanvas) {
       '#ff6527',
     )
     glow(ctx, 0, -2, 117, 98, '#f54e112f')
-    for (let i = -1; i <= 1; i++) {
-      const x = i * 37
-      const stripe = [
-        [x + 6, -49],
-        [x + 30, -49],
-        [x - 4, 49],
-        [x - 28, 49],
-      ]
+    // Custom chamfered silicon-core "H" monogram matching mark.svg
+    const leftRail = [
+      [-45, -34],
+      [-32, -47],
+      [-18, -47],
+      [-18, 47],
+      [-45, 47],
+    ]
+    const rightRail = [
+      [18, -47],
+      [45, -47],
+      [45, 34],
+      [32, 47],
+      [18, 47],
+    ]
+    const centerCore = [
+      [-10, -18],
+      [10, -18],
+      [18, -10],
+      [18, 10],
+      [10, 18],
+      [-10, 18],
+      [-18, 10],
+      [-18, -10],
+    ]
+    for (const rail of [leftRail, rightRail]) {
       path(
         ctx,
-        stripe.map(([x, y]) => [x + 1, y + 3]),
+        rail.map(([x, y]) => [x + 1.5, y + 3]),
         '#050506',
         '#080809',
         1.5,
       )
-      path(ctx, stripe, gradient(ctx, -40, -48, 37, 50, ['#ff9a49', '#ff601d', '#ff4907']), '#ff9b5c', 0.9)
+      path(
+        ctx,
+        rail,
+        gradient(ctx, -45, -47, 45, 47, ['#f6f7fa', '#c5c8d1', '#9599a5']),
+        '#ffffff99',
+        0.9,
+      )
     }
+    path(
+      ctx,
+      centerCore.map(([x, y]) => [x + 1.5, y + 3]),
+      '#050506',
+      '#080809',
+      1.5,
+    )
+    path(
+      ctx,
+      centerCore,
+      gradient(ctx, -18, -18, 18, 18, ['#ffa657', '#ff6422', '#e84307']),
+      '#ffb175',
+      1,
+    )
   })
 
   const die = paint(145, (ctx) => {
@@ -229,14 +267,18 @@ export function textures(makeCanvas) {
   return { lid, die, board }
 }
 
-export function processor(ctx, surfaces, angle, pitch, spread) {
+export function processor(ctx, surfaces, angle, pitch, spread, phase = 0) {
   const c = cos(angle),
     s = sin(angle)
   const point = (u, v, level) => [380 + u * c - v * s, level + (u * s + v * c) * pitch]
   const width = Math.abs(c) + Math.abs(s)
-  const base = 324 + spread * 91
-  const core = base - 24 - spread * 112
-  const cap = core - 52 - spread * 88
+  const amp = phase ? 0.45 + 0.55 * spread : 0
+  const baseFloat = phase ? sin(phase - 1.5) * 1.1 * amp : 0
+  const coreFloat = phase ? sin(phase - 0.75) * 1.8 * amp : 0
+  const capFloat = phase ? sin(phase) * 2.5 * amp : 0
+  const base = 324 + spread * 91 + baseFloat
+  const core = base - 24 - spread * 112 + (coreFloat - baseFloat)
+  const cap = core - 52 - spread * 88 + (capFloat - coreFloat)
 
   function slab(y, r, h, material, texture, edge = '#bebbb5', bevel = 8) {
     const outline = square(r, bevel)

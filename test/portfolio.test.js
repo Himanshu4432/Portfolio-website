@@ -2,22 +2,26 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createCanvas } from '@napi-rs/canvas'
 import { textures, processor } from '../chip-art.js'
-import { schedule } from '../scheduler.js'
-import { projects, repository } from '../projects.js'
+import { schedule, analyze } from '../scheduler.js'
+import { projects, repository, projectIndexBySlug } from '../projects.js'
 import { diagram } from '../diagrams.js'
 import { setupTerminal } from '../terminal.js'
 
 test('changing the chunk size preserves work and changes when the first token is generated', () => {
+  const expectedSwitches = { 1: 8, 2: 7, 4: 3, 8: 1 }
   for (const size of [1, 2, 4, 8]) {
     const queue = schedule(size)
+    const stats = analyze(queue)
     assert.equal(queue.filter((item) => item === 'prompt').length, 8)
     assert.equal(queue.filter((item) => item === 'chat').length, 4)
     assert.equal(queue.indexOf('chat') + 1, size + 1)
+    assert.equal(stats.firstChat, size + 1)
+    assert.equal(stats.switches, expectedSwitches[size])
   }
   assert.throws(() => schedule(0), RangeError)
 })
 
-test('all five walkthroughs have a repository, an illustration, and three steps', () => {
+test('all five walkthroughs have a repository, a stage-synced illustration, and three steps', () => {
   const repos = ['Inferloom', 'KVM-OP-TEE-Bridge', 'kraken-fs', 'kubectl-ai', 'FitQuest']
   assert.deepEqual(
     projects.map(repository),
@@ -25,9 +29,16 @@ test('all five walkthroughs have a repository, an illustration, and three steps'
   )
   for (const project of projects) {
     assert.equal(project.steps.length, 3)
-    assert.match(diagram(project), /<path/)
-    assert.doesNotMatch(diagram(project), /NaN|undefined/)
+    const svg = diagram(project)
+    assert.match(svg, /<path/)
+    assert.match(svg, /stage-0/)
+    assert.match(svg, /stage-1/)
+    assert.match(svg, /stage-2/)
+    assert.doesNotMatch(svg, /NaN|undefined/)
   }
+  assert.equal(projectIndexBySlug('#project/inferloom'), 0)
+  assert.equal(projectIndexBySlug('#kvm-op-tee-bridge'), 1)
+  assert.equal(projectIndexBySlug('#project/unknown'), -1)
 })
 
 test('processor artwork responds to rotation and assembly without clipping', () => {
@@ -117,6 +128,14 @@ test('portfolio commands use local actions, history, and safe text output', (t) 
   assert.match(log.children.at(-1).textContent, /Unknown command/)
   run('clear')
   assert.equal(log.children.length, 0)
+  run('sysinfo')
+  assert.match(log.children.at(-1).textContent, /IBM India Software Labs/)
+  assert.doesNotMatch(log.children.at(-1).textContent, /75%|200k/)
+  run('exp')
+  assert.match(log.children.at(-1).textContent, /Systems Performance & Endpoint Core/)
+  assert.doesNotMatch(log.children.at(-1).textContent, /75%|200,000|40%|22%|2021/)
+  run('contact')
+  assert.match(log.children.at(-1).textContent, /iamhimanshu2002@gmail\.com/)
   run('chip')
   assert.equal(toggles, 1)
   assert.equal(location.hash, 'overview')
