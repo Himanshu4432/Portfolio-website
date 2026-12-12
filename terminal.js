@@ -27,7 +27,7 @@ const help = [
   'whoami       Short introduction',
   'exp          Experience & education (IBM, PES University)',
   'stack        OS, tracing, storage, GPU & language skills',
-  'projects     List all five projects',
+  'projects     List all seven projects',
   'open 1       Inspect a project by number or repo name',
   'contact      Email, LinkedIn, and GitHub links',
   'email        Display & copy email address',
@@ -133,7 +133,7 @@ export function setupTerminal(openProject, toggleChip) {
       case 'projects':
         write(
           projects.map((p, i) => `${i + 1}  ${p.title} / ${p.field}`).join('\n') +
-            '\nChoose a project below or type open 1–5.',
+            `\nChoose a project below or type open 1–${projects.length}.`,
         )
         break
       case 'email':

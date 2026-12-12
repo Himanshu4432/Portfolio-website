@@ -123,6 +123,22 @@
               {
                 "@type": "SoftwareSourceCode",
                 "position": 2,
+                "name": "GPUTrace",
+                "description": "Linux eBPF and NVIDIA CUPTI GPU inference profiler correlating kernel scheduling, PCIe transfers, and GPU idle bubbles into Perfetto traces.",
+                "codeRepository": "https://github.com/Himanshu4432/GPUTrace",
+                "programmingLanguage": ["C++", "C", "eBPF", "CUDA"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 3,
+                "name": "FluxSched",
+                "description": "GPU-aware Linux sched_ext CPU scheduler prioritizing inference feeder threads on NUMA-local CPUs with anti-starvation fairness.",
+                "codeRepository": "https://github.com/Himanshu4432/FluxSched",
+                "programmingLanguage": ["C", "C++", "eBPF"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 4,
                 "name": "KVM OP-TEE Bridge",
                 "description": "Bridge enabling ARM64 virtual machines to call trusted applications through the KVM hypervisor.",
                 "codeRepository": "https://github.com/Himanshu4432/KVM-OP-TEE-Bridge",
@@ -130,7 +146,7 @@
               },
               {
                 "@type": "SoftwareSourceCode",
-                "position": 3,
+                "position": 5,
                 "name": "KrakenFS",
                 "description": "Distributed object storage packing small files into append-only volumes with concurrent I/O locking.",
                 "codeRepository": "https://github.com/Himanshu4432/kraken-fs",
@@ -138,7 +154,7 @@
               },
               {
                 "@type": "SoftwareSourceCode",
-                "position": 4,
+                "position": 6,
                 "name": "kubectl-ai",
                 "description": "Automated Kubernetes workload diagnostics correlating live node and Pod states, events, and logs.",
                 "codeRepository": "https://github.com/Himanshu4432/kubectl-ai",
@@ -146,7 +162,7 @@
               },
               {
                 "@type": "SoftwareSourceCode",
-                "position": 5,
+                "position": 7,
                 "name": "FitQuest",
                 "description": "Personal Android health app for tracking activity, hydration, and daily routines.",
                 "codeRepository": "https://github.com/Himanshu4432/FitQuest",
@@ -329,7 +345,7 @@
         <div class="heading">
           <div class="heading-title">
             <h2>Selected projects</h2>
-            <span id="project-count" class="count-badge" aria-live="polite">05 / 05</span>
+            <span id="project-count" class="count-badge" aria-live="polite">07 / 07</span>
           </div>
           <div class="heading-controls">
             <div class="filters" role="group" aria-label="Filter projects by domain">
@@ -359,6 +375,15 @@
                 <a href="https://github.com/Himanshu4432/Inferloom">Inferloom (AI inference)</a> — C++/CUDA LLM
                 inference engine with custom GPU kernels, dynamic batching, and three-tier KV cache (1.6×
                 throughput, −23% p95 TTFT, −31% KV memory).
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/GPUTrace">GPUTrace (GPU observability)</a> — Linux eBPF
+                and NVIDIA CUPTI inference profiler attributing GPU idle bubbles with Perfetto trace export.
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/FluxSched">FluxSched (Linux kernel)</a> — GPU-aware
+                Linux sched_ext CPU scheduler prioritizing inference feeder threads with anti-starvation
+                fairness.
               </li>
               <li>
                 <a href="https://github.com/Himanshu4432/KVM-OP-TEE-Bridge">KVM OP-TEE Bridge (Linux kernel)</a>

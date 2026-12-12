@@ -27,6 +27,60 @@ export const projects = [
     ],
   },
   {
+    title: 'GPUTrace',
+    repo: 'GPUTrace',
+    slug: 'gputrace',
+    field: 'GPU observability',
+    domain: 'ai',
+    summary:
+      'Linux eBPF and NVIDIA CUPTI inference profiler that correlates kernel scheduling, PCIe transfers, and GPU idle bubbles into Perfetto traces.',
+    spec: 'eBPF ringbuf · CUPTI · Perfetto JSON',
+    metrics: ['eBPF CO-RE probes', 'CUPTI activity flows', 'Perfetto trace export'],
+    tags: ['C++', 'eBPF', 'CUPTI'],
+    question: 'Why is the GPU sitting idle while the inference server has pending requests?',
+    steps: [
+      [
+        'Capture',
+        'CO-RE eBPF probes trace Linux run-queue wait, NVMe block I/O, and page allocations over a ring buffer while CUPTI records concurrent CUDA kernels and PCIe transfers.',
+      ],
+      [
+        'Correlate',
+        'The C++20 engine aligns kernel, CUDA API launch, and LLM request lifecycles on one monotonic clock to locate GPU idle bubbles while requests are queued.',
+      ],
+      [
+        'Diagnose',
+        'Each idle gap is attributed to CPU starvation, PCIe H2D copies, or NVMe I/O stalls, emitting P50/P95/P99 breakdowns and flow-linked Perfetto Chrome Trace JSON.',
+      ],
+    ],
+  },
+  {
+    title: 'FluxSched',
+    repo: 'FluxSched',
+    slug: 'fluxsched',
+    field: 'Linux kernel',
+    domain: 'systems',
+    summary:
+      'A GPU-aware Linux sched_ext CPU scheduler that prioritizes inference feeder threads on NUMA-local CPUs with bounded anti-starvation fairness.',
+    spec: 'Linux sched_ext · Dual DSQ · NUMA',
+    metrics: ['sched_ext BPF ops', 'Dual priority DSQs', 'Anti-starve aging'],
+    tags: ['C', 'eBPF', 'C++', 'Linux'],
+    question: 'How do you keep GPU-feeding CPU threads responsive without starving background jobs?',
+    steps: [
+      [
+        'Classify',
+        'A userspace classifier scans Linux /proc file descriptors for open /dev/nvidia* or /dev/kfd handles and registers active inference workers into BPF hash maps.',
+      ],
+      [
+        'Dispatch',
+        'Inside Linux sched_ext, feeder threads take an idle LLC-local fast path or a low-latency 2 ms FIFO dispatch queue while background jobs run in a vtime-ordered queue.',
+      ],
+      [
+        'Balance',
+        'Bounded consecutive feeder bursts and starvation thresholds periodically yield slots to background workloads while recording per-CPU log2 latency histograms.',
+      ],
+    ],
+  },
+  {
     title: 'KVM OP-TEE Bridge',
     repo: 'KVM-OP-TEE-Bridge',
     slug: 'kvm-op-tee-bridge',

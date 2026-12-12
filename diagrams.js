@@ -25,6 +25,62 @@ function surface() {
   })
 }
 
+function trace() {
+  // Multi-lane Perfetto timeline with eBPF/CUPTI bars, causality flows, and latency histogram
+  const lanes = `<g class="plate p2 stage stage-0">
+    ${line('M16 38h162M16 66h162', 'fine')}
+    <rect x="24" y="28" width="38" height="14" rx="3" class="solid"/>
+    <rect x="74" y="28" width="28" height="14" rx="3" class="solid"/>
+    <rect x="132" y="28" width="40" height="14" rx="3" class="solid"/>
+    <rect x="28" y="56" width="46" height="14" rx="3" class="solid"/>
+    <rect x="118" y="56" width="52" height="14" rx="3" class="solid"/>
+  </g>`
+  const correlate = `<g class="plate p1 stage stage-1">
+    ${line('M48 42 C58 58 64 78 72 96', 'hot')}
+    ${line('M88 42 C96 64 114 74 128 96', 'hot')}
+    ${line('M76 96h40', 'hot')}
+    ${line('M76 89v14M116 89v14', 'hot')}
+    <rect x="20" y="90" width="52" height="14" rx="3" class="solid"/>
+    <rect x="120" y="90" width="54" height="14" rx="3" class="solid"/>
+  </g>`
+  const hist = `<g class="plate p0 stage stage-2">
+    ${line('M18 164h158', 'fine')}
+    ${repeat(9, (i) => {
+      const heights = [14, 24, 38, 52, 42, 28, 19, 32, 16]
+      const h = heights[i]
+      return `<rect x="${24 + i * 17}" y="${164 - h}" width="11" height="${h}" rx="2" class="${i === 3 || i === 7 ? 'solid hot' : 'solid'}"/>`
+    })}
+  </g>`
+  return lanes + correlate + hist
+}
+
+function scheduler() {
+  // Dual-DSQ GPU-feeder priority router into 2x2 NUMA CPU core array
+  const classify = `<g class="plate p2 stage stage-0">
+    ${line('M16 64h26l20-20h18', 'hot')}
+    ${line('M16 98h26l20 26h18', 'fine')}
+    <rect x="16" y="56" width="16" height="16" rx="3" class="solid hot"/>
+    <rect x="16" y="90" width="16" height="16" rx="3" class="solid"/>
+    <rect x="16" y="114" width="16" height="16" rx="3" class="solid"/>
+  </g>`
+  const dispatch = `<g class="plate p1 stage stage-1">
+    <rect x="78" y="32" width="44" height="24" rx="5" class="solid hot"/>
+    ${line('M86 44h28', 'hot')}
+    <rect x="78" y="112" width="44" height="24" rx="5" class="solid"/>
+    ${line('M86 124h28', 'fine')}
+    ${line('M122 44h18l10 16M122 124h18l10-18', 'fine')}
+    ${line('M100 56v56', 'fine')}
+  </g>`
+  const cores = `<g class="plate p0 stage stage-2">
+    <rect x="148" y="42" width="28" height="28" rx="5" class="solid hot"/>
+    <rect x="148" y="80" width="28" height="28" rx="5" class="solid hot"/>
+    <rect x="148" y="118" width="28" height="28" rx="5" class="solid"/>
+    ${line('M155 56h14M162 49v14M155 94h14M162 87v14', 'hot')}
+    ${line('M162 146 C140 172 104 172 98 138', 'fine')}
+  </g>`
+  return classify + dispatch + cores
+}
+
 function bridge() {
   return repeat(
     3,
@@ -72,6 +128,8 @@ function activity() {
 
 const sketches = {
   Inferloom: surface,
+  GPUTrace: trace,
+  FluxSched: scheduler,
   'KVM-OP-TEE-Bridge': bridge,
   'kraken-fs': storage,
   'kubectl-ai': cli,
