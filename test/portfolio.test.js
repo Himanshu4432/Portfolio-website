@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import { createCanvas } from '@napi-rs/canvas'
 import { textures, processor } from '../chip-art.js'
 import { schedule, analyze } from '../scheduler.js'
@@ -139,4 +140,27 @@ test('portfolio commands use local actions, history, and safe text output', (t) 
   run('chip')
   assert.equal(toggles, 1)
   assert.equal(location.hash, 'overview')
+})
+
+test('SEO metadata, LinkedIn OpenGraph tags, structured data, and static crawler assets are valid', () => {
+  const html = fs.readFileSync('index.html', 'utf8')
+  assert.match(html, /<link rel="canonical" href="https:\/\/himanshu-suman\.pages\.dev\/" \/>/)
+  assert.match(html, /<meta name="author" content="Himanshu Kumar Suman" \/>/)
+  assert.match(html, /<meta property="og:image" content="https:\/\/himanshu-suman\.pages\.dev\/og-card\.jpg" \/>/)
+  assert.match(html, /<meta property="og:image:width" content="1200" \/>/)
+  assert.match(html, /<meta property="og:image:height" content="630" \/>/)
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image" \/>/)
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(ldMatch, 'JSON-LD script should exist')
+  const ld = JSON.parse(ldMatch[1])
+  assert.equal(ld['@context'], 'https://schema.org')
+  assert.equal(ld['@graph'].length, 3)
+  assert.equal(ld['@graph'][0].jobTitle, 'System Software Engineer')
+  assert.equal(ld['@graph'][2].itemListElement.length, 5)
+  assert.doesNotMatch(ldMatch[1], /75%|200k|200,000|40%|22%|2021/)
+
+  for (const asset of ['public/og-card.jpg', 'public/apple-touch-icon.png', 'public/robots.txt', 'public/sitemap.xml', 'public/_headers']) {
+    assert.ok(fs.existsSync(asset), `${asset} should exist`)
+  }
 })

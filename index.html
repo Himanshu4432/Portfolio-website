@@ -8,8 +8,19 @@
       name="description"
       content="Himanshu Kumar Suman — System Software Engineer at IBM India Software Labs building Linux kernel components, CUDA/HIP AI inference engines, and distributed storage systems."
     />
+    <meta name="author" content="Himanshu Kumar Suman" />
+    <meta
+      name="keywords"
+      content="Himanshu Kumar Suman, System Software Engineer, Linux Kernel, CUDA, AI Inference, Distributed Storage, C++, Go, KVM, eBPF, IBM India Software Labs"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#07080a" />
+    <link rel="canonical" href="https://himanshu-suman.pages.dev/" />
+
+    <!-- Open Graph / LinkedIn preview -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Himanshu Kumar Suman" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://himanshu-suman.pages.dev/" />
     <meta property="og:title" content="Himanshu Kumar Suman — System Software Engineer" />
     <meta
@@ -17,16 +28,135 @@
       content="Linux kernel components, CUDA/HIP LLM inference engines, and distributed storage systems. System Software Engineer at IBM India Software Labs."
     />
     <meta property="og:image" content="https://himanshu-suman.pages.dev/og-card.jpg" />
+    <meta property="og:image:secure_url" content="https://himanshu-suman.pages.dev/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Himanshu Kumar Suman — System Software Engineer portfolio preview featuring a 3D exploded silicon processor and Linux kernel, CUDA inference, and distributed storage highlights."
+    />
+
+    <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://himanshu-suman.pages.dev/" />
     <meta name="twitter:title" content="Himanshu Kumar Suman — System Software Engineer" />
     <meta
       name="twitter:description"
-      content="Linux kernel components, CUDA/HIP LLM inference engines, and distributed storage systems."
+      content="Linux kernel components, CUDA/HIP LLM inference engines, and distributed storage systems. System Software Engineer at IBM India Software Labs."
     />
     <meta name="twitter:image" content="https://himanshu-suman.pages.dev/og-card.jpg" />
-    <link rel="icon" href="/mark.svg" />
+    <meta
+      name="twitter:image:alt"
+      content="Himanshu Kumar Suman — System Software Engineer portfolio preview card"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://himanshu-suman.pages.dev/#person",
+            "name": "Himanshu Kumar Suman",
+            "url": "https://himanshu-suman.pages.dev/",
+            "image": "https://himanshu-suman.pages.dev/og-card.jpg",
+            "jobTitle": "System Software Engineer",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "IBM India Software Labs"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "PES University"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bengaluru",
+              "addressRegion": "Karnataka",
+              "addressCountry": "IN"
+            },
+            "email": "mailto:iamhimanshu2002@gmail.com",
+            "sameAs": [
+              "https://github.com/Himanshu4432",
+              "https://www.linkedin.com/in/himanshu-kumar-suman-b4430818b"
+            ],
+            "knowsAbout": [
+              "Linux Kernel",
+              "C++",
+              "CUDA",
+              "AI Inference",
+              "Distributed Storage",
+              "Systems Performance",
+              "eBPF",
+              "Go",
+              "KVM",
+              "Kubernetes"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://himanshu-suman.pages.dev/#website",
+            "url": "https://himanshu-suman.pages.dev/",
+            "name": "Himanshu Kumar Suman — System Software Engineer",
+            "description": "Projects by Himanshu Kumar Suman in Linux kernel development, CUDA/HIP AI inference, and distributed storage systems.",
+            "author": {
+              "@id": "https://himanshu-suman.pages.dev/#person"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "name": "Selected Systems Engineering Projects",
+            "itemListElement": [
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 1,
+                "name": "Inferloom",
+                "description": "C++/CUDA LLM inference engine for Llama 3.2 with custom GPU kernels, paged attention, dynamic batching, and three-tier KV cache.",
+                "codeRepository": "https://github.com/Himanshu4432/Inferloom",
+                "programmingLanguage": ["C++", "CUDA", "HIP"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 2,
+                "name": "KVM OP-TEE Bridge",
+                "description": "Bridge enabling ARM64 virtual machines to call trusted applications through the KVM hypervisor.",
+                "codeRepository": "https://github.com/Himanshu4432/KVM-OP-TEE-Bridge",
+                "programmingLanguage": ["C", "Linux", "ARM64"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 3,
+                "name": "KrakenFS",
+                "description": "Distributed object storage packing small files into append-only volumes with concurrent I/O locking.",
+                "codeRepository": "https://github.com/Himanshu4432/kraken-fs",
+                "programmingLanguage": ["C++", "Go"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 4,
+                "name": "kubectl-ai",
+                "description": "Automated Kubernetes workload diagnostics correlating live node and Pod states, events, and logs.",
+                "codeRepository": "https://github.com/Himanshu4432/kubectl-ai",
+                "programmingLanguage": ["Go", "Python"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 5,
+                "name": "FitQuest",
+                "description": "Personal Android health app for tracking activity, hydration, and daily routines.",
+                "codeRepository": "https://github.com/Himanshu4432/FitQuest",
+                "programmingLanguage": ["Kotlin"]
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body id="overview">
     <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
