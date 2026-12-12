@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Himanshu Kumar Suman — Systems Engineer</title>
+    <meta
+      name="description"
+      content="Projects by Himanshu Kumar Suman in kernel development, AI inference, and distributed systems."
+    />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body id="overview">
+    <svg aria-hidden="true" style="position: absolute; width: 0; height: 0">
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10 0h8" /></symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.5M3 4v7h7" /></symbol>
+      <symbol id="gh" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#overview"><img src="/mark.svg" alt="" />HKS</a>
+        <nav><a href="#overview">Overview</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+        <a class="github" href="https://github.com/Himanshu4432" aria-label="GitHub profile"
+          ><svg><use href="#gh" /></svg><span>GitHub</span><svg><use href="#external" /></svg
+        ></a>
+      </div>
+      <div id="progress"></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="copy">
+            <div class="eyebrow">Systems Engineer</div>
+            <h1>Himanshu<br />Kumar Suman<span>.</span></h1>
+            <p>I build Linux kernel components, AI inference engines, and distributed storage systems.</p>
+            <div class="actions">
+              <a class="cta" href="#projects"
+                >Explore projects <svg><use href="#right" /></svg
+              ></a>
+              <button id="launch" aria-haspopup="dialog" aria-keyshortcuts="/">
+                <svg><use href="#terminal" /></svg>Terminal <kbd>/</kbd>
+              </button>
+            </div>
+          </div>
+          <figure aria-label="Interactive processor">
+            <div class="circuit" aria-hidden="true"></div>
+            <canvas
+              id="processor"
+              tabindex="0"
+              aria-label="3D processor. Drag or use arrow keys to rotate. Press Enter to assemble or separate its layers."
+            ></canvas>
+            <figcaption>
+              <span class="drag"
+                ><svg viewBox="0 0 24 24">
+                  <path d="m8 5 4-4 4 4m-4-4v22m-4-4 4 4 4-4M5 8l-4 4 4 4m-4-4h22m-4-4 4 4-4 4" /></svg
+                >Drag to rotate</span
+              >
+              <button id="assemble">
+                <svg><use href="#layers" /></svg><span>Assemble</span>
+              </button>
+              <button id="reset-view" title="Reset view" aria-label="Reset processor view">
+                <svg><use href="#reset" /></svg>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="projects" class="wrap section">
+        <div class="heading">
+          <h2>Selected projects</h2>
+          <div class="views">
+            <button aria-label="Grid view" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
+            </button>
+            <button aria-label="List view" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="about" class="wrap section">
+        <div>
+          <h2>About me</h2>
+          <p>
+            I’m Himanshu. My favorite part of systems engineering is figuring out where the time goes. When a
+            request takes longer than expected, I like to follow it through the stack and see where it waits,
+            what gets copied, and which work could run in parallel.
+          </p>
+          <p>
+            My background is in Linux, networking, and distributed infrastructure. I use tracing and profiling
+            to understand how those systems behave under load. That same curiosity drew me to GPU programming
+            and AI inference.
+          </p>
+          <p>
+            One question behind <button id="about-project">Inferloom</button> is how to keep a GPU busy
+            processing a long prompt while someone else is waiting for their next token. Try changing the
+            chunk size to see how that trade-off works.
+          </p>
+          <a href="https://github.com/Himanshu4432?tab=repositories"
+            >All repositories <svg><use href="#external" /></svg
+          ></a>
+        </div>
+        <section class="lab" aria-labelledby="lab-title">
+          <div class="lab-heading">
+            <h3 id="lab-title">
+              <svg viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5" /></svg> Inference scheduler
+            </h3>
+            <button id="replay">
+              <svg><use href="#reset" /></svg> Replay
+            </button>
+          </div>
+          <p>
+            Each step processes one prompt block or generates one chat token. Choose how many blocks run
+            before the chat gets a turn.
+          </p>
+          <div class="sizes" role="group" aria-label="Blocks per chunk">
+            <span>Chunk size</span>
+            <button>1</button><button aria-pressed="true">2</button><button>4</button><button>8</button>
+          </div>
+          <div id="timeline" aria-hidden="true"></div>
+          <output id="result" aria-live="polite"></output>
+          <small>Illustrative schedule · No timing data</small>
+        </section>
+      </section>
+    </main>
+    <footer class="wrap">© Himanshu Kumar Suman <a href="#overview">Back to top ↑</a></footer>
+    <dialog id="details" aria-labelledby="project-title">
+      <div class="dialog-bar">
+        <span id="category"></span>
+        <button class="close" aria-label="Close project">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="walkthrough"></div>
+      <div class="dialog-actions">
+        <a id="source" class="github"
+          ><svg><use href="#gh" /></svg>View source<svg><use href="#external" /></svg
+        ></a>
+        <button id="next">
+          Next project <svg><use href="#right" /></svg>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="console" aria-labelledby="console-title">
+      <div class="dialog-bar">
+        <span id="console-title"
+          ><svg><use href="#terminal" /></svg> Portfolio terminal</span
+        >
+        <button class="close" aria-label="Close terminal">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="history" role="log"></div>
+      <form id="prompt">
+        <label for="command">hks:~$</label>
+        <input
+          id="command"
+          autofocus
+          autocomplete="off"
+          spellcheck="false"
+          autocapitalize="off"
+          placeholder="Type help or choose a command"
+          aria-label="Portfolio command"
+        />
+        <button aria-label="Run command">
+          <svg><use href="#right" /></svg>
+        </button>
+      </form>
+      <div id="suggestions" aria-label="Suggested commands"></div>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
