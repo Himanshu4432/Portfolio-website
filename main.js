@@ -63,10 +63,12 @@ function applyGridLayout() {
   cardNodes.forEach((card) => card.classList.remove('featured', 'wide'))
   if (visible.length === 1) {
     visible[0].classList.add('wide')
-  } else if (visible.length === 2 || visible.length === 5) {
+  } else if (visible.length === 2 || visible.length === 5 || visible.length === 8) {
     visible.slice(0, 2).forEach((card) => card.classList.add('featured'))
   } else if (visible.length === 4 || visible.length === 7) {
     visible.slice(0, 4).forEach((card) => card.classList.add('featured'))
+  } else if (visible.length >= 9) {
+    visible.slice(0, 6).forEach((card) => card.classList.add('featured'))
   }
   if (countBadge) {
     countBadge.textContent = `${String(visible.length).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`

@@ -131,6 +131,22 @@
               {
                 "@type": "SoftwareSourceCode",
                 "position": 3,
+                "name": "NeuralCache",
+                "description": "Tiered LLM KV cache engine moving prefix-hashed blocks across GPU VRAM, pinned host RAM, and NVMe SSDs via io_uring with transfer-cost-aware eviction.",
+                "codeRepository": "https://github.com/Himanshu4432/NeuralCache",
+                "programmingLanguage": ["C++", "Linux", "io_uring"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 4,
+                "name": "WarpForge",
+                "description": "From-scratch CUDA LLM inference kernel library spanning tiled GEMM, warp Softmax, fused Add+RMSNorm, RoPE, INT8 GEMM, FlashAttention, and PagedAttention.",
+                "codeRepository": "https://github.com/Himanshu4432/WarpForge",
+                "programmingLanguage": ["CUDA", "C++", "Python"]
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "position": 5,
                 "name": "FluxSched",
                 "description": "GPU-aware Linux sched_ext CPU scheduler prioritizing inference feeder threads on NUMA-local CPUs with anti-starvation fairness.",
                 "codeRepository": "https://github.com/Himanshu4432/FluxSched",
@@ -138,7 +154,7 @@
               },
               {
                 "@type": "SoftwareSourceCode",
-                "position": 4,
+                "position": 6,
                 "name": "KVM OP-TEE Bridge",
                 "description": "Bridge enabling ARM64 virtual machines to call trusted applications through the KVM hypervisor.",
                 "codeRepository": "https://github.com/Himanshu4432/KVM-OP-TEE-Bridge",
@@ -146,7 +162,7 @@
               },
               {
                 "@type": "SoftwareSourceCode",
-                "position": 5,
+                "position": 7,
                 "name": "KrakenFS",
                 "description": "Distributed object storage packing small files into append-only volumes with concurrent I/O locking.",
                 "codeRepository": "https://github.com/Himanshu4432/kraken-fs",
@@ -154,7 +170,7 @@
               },
               {
                 "@type": "SoftwareSourceCode",
-                "position": 6,
+                "position": 8,
                 "name": "kubectl-ai",
                 "description": "Automated Kubernetes workload diagnostics correlating live node and Pod states, events, and logs.",
                 "codeRepository": "https://github.com/Himanshu4432/kubectl-ai",
@@ -162,7 +178,7 @@
               },
               {
                 "@type": "SoftwareSourceCode",
-                "position": 7,
+                "position": 9,
                 "name": "FitQuest",
                 "description": "Personal Android health app for tracking activity, hydration, and daily routines.",
                 "codeRepository": "https://github.com/Himanshu4432/FitQuest",
@@ -345,7 +361,7 @@
         <div class="heading">
           <div class="heading-title">
             <h2>Selected projects</h2>
-            <span id="project-count" class="count-badge" aria-live="polite">07 / 07</span>
+            <span id="project-count" class="count-badge" aria-live="polite">09 / 09</span>
           </div>
           <div class="heading-controls">
             <div class="filters" role="group" aria-label="Filter projects by domain">
@@ -379,6 +395,14 @@
               <li>
                 <a href="https://github.com/Himanshu4432/GPUTrace">GPUTrace (GPU observability)</a> — Linux eBPF
                 and NVIDIA CUPTI inference profiler attributing GPU idle bubbles with Perfetto trace export.
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/NeuralCache">NeuralCache (AI memory)</a> — Tiered LLM KV
+                cache engine across GPU VRAM, pinned host RAM, and NVMe SSDs via io_uring with cost-aware eviction.
+              </li>
+              <li>
+                <a href="https://github.com/Himanshu4432/WarpForge">WarpForge (GPU kernels)</a> — From-scratch
+                CUDA LLM inference kernels including tiled GEMM, fused Add+RMSNorm, FlashAttention, and PagedAttention.
               </li>
               <li>
                 <a href="https://github.com/Himanshu4432/FluxSched">FluxSched (Linux kernel)</a> — GPU-aware

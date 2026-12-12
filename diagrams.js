@@ -26,7 +26,6 @@ function surface() {
 }
 
 function trace() {
-  // Multi-lane Perfetto timeline with eBPF/CUPTI bars, causality flows, and latency histogram
   const lanes = `<g class="plate p2 stage stage-0">
     ${line('M16 38h162M16 66h162', 'fine')}
     <rect x="24" y="28" width="38" height="14" rx="3" class="solid"/>
@@ -54,8 +53,56 @@ function trace() {
   return lanes + correlate + hist
 }
 
+function tieredCache() {
+  // 3-tier KV cache hierarchy: VRAM (top narrow), Pinned RAM (mid), NVMe io_uring (wide base)
+  const vram = `<g class="plate p2 stage stage-0">
+    <rect x="46" y="24" width="102" height="30" rx="6" class="solid hot"/>
+    ${repeat(4, (i) => `<rect x="${54 + i * 23}" y="31" width="17" height="16" rx="2" class="${i < 2 ? 'solid hot' : 'fine'}"/>`)}
+  </g>`
+  const ram = `<g class="plate p1 stage stage-1">
+    ${line('M78 54v26M116 80V54', 'hot')}
+    ${line('M74 74l4 6 4-6M112 60l4-6 4 6', 'hot')}
+    <rect x="30" y="80" width="134" height="32" rx="6" class="solid"/>
+    ${repeat(6, (i) => `<rect x="${38 + i * 20}" y="88" width="14" height="16" rx="2" class="${i % 2 === 0 ? 'solid hot' : 'fine'}"/>`)}
+  </g>`
+  const nvme = `<g class="plate p0 stage stage-2">
+    ${line('M66 112v26M128 138v-26', 'fine')}
+    <rect x="16" y="138" width="162" height="34" rx="6" class="solid"/>
+    ${repeat(8, (i) => `<rect x="${24 + i * 19}" y="147" width="13" height="16" rx="2" class="fine"/>`)}
+    ${line('M166 155 C184 120 184 68 152 39', 'hot')}
+  </g>`
+  return vram + ram + nvme
+}
+
+function warpGrid() {
+  // Shared-memory 4x4 CUDA thread-block tile + warp-shuffle reduction butterfly + fused output lane
+  const tile = `<g class="plate p2 stage stage-0">
+    ${repeat(4, (r) =>
+      repeat(4, (c) => {
+        const isDiag = r === c || r + c === 3
+        return `<rect x="${18 + c * 22}" y="${34 + r * 22}" width="18" height="18" rx="3" class="${isDiag ? 'solid hot' : 'solid'}"/>`
+      }),
+    )}
+    ${line('M14 30h94v94H14Z', 'fine')}
+  </g>`
+  const reduce = `<g class="plate p1 stage stage-1">
+    ${line('M108 43 C124 43 124 65 138 65', 'hot')}
+    ${line('M108 65h30', 'hot')}
+    ${line('M108 87 C124 87 124 109 138 109', 'fine')}
+    ${line('M108 109h30', 'fine')}
+    ${line('M138 65 C148 65 148 87 154 87', 'hot')}
+    ${line('M138 109 C148 109 148 87 154 87', 'hot')}
+  </g>`
+  const fuse = `<g class="plate p0 stage stage-2">
+    <rect x="154" y="34" width="24" height="90" rx="6" class="solid hot"/>
+    ${repeat(4, (i) => line(`M160 ${48 + i * 20}h12`, 'hot'))}
+    ${line('M22 152h150', 'fine')}
+    ${line('M22 162h96', 'hot')}
+  </g>`
+  return tile + reduce + fuse
+}
+
 function scheduler() {
-  // Dual-DSQ GPU-feeder priority router into 2x2 NUMA CPU core array
   const classify = `<g class="plate p2 stage stage-0">
     ${line('M16 64h26l20-20h18', 'hot')}
     ${line('M16 98h26l20 26h18', 'fine')}
@@ -129,6 +176,8 @@ function activity() {
 const sketches = {
   Inferloom: surface,
   GPUTrace: trace,
+  NeuralCache: tieredCache,
+  WarpForge: warpGrid,
   FluxSched: scheduler,
   'KVM-OP-TEE-Bridge': bridge,
   'kraken-fs': storage,

@@ -27,7 +27,7 @@ const help = [
   'whoami       Short introduction',
   'exp          Experience & education (IBM, PES University)',
   'stack        OS, tracing, storage, GPU & language skills',
-  'projects     List all seven projects',
+  'projects     List all nine projects',
   'open 1       Inspect a project by number or repo name',
   'contact      Email, LinkedIn, and GitHub links',
   'email        Display & copy email address',

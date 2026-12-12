@@ -54,6 +54,60 @@ export const projects = [
     ],
   },
   {
+    title: 'NeuralCache',
+    repo: 'NeuralCache',
+    slug: 'neuralcache',
+    field: 'AI memory',
+    domain: 'ai',
+    summary:
+      'Tiered LLM KV cache engine moving prefix-hashed blocks across GPU VRAM, pinned host RAM, and NVMe SSDs via io_uring with cost-aware eviction.',
+    spec: 'VRAM / RAM / NVMe · io_uring · Cost-aware',
+    metrics: ['Prefix-hashed KV blocks', 'Cost-aware eviction', 'io_uring NVMe offload'],
+    tags: ['C++', 'io_uring', 'NVMe'],
+    question: 'How do you keep hot shared prompt prefixes in VRAM without losing cold KV context?',
+    steps: [
+      [
+        'Prefix Index',
+        'Fixed-size KV blocks are keyed by a rolling content-addressed prefix chain hash so shared system and RAG prompts deduplicate automatically across sessions.',
+      ],
+      [
+        'Cost Evict',
+        'Transfer-cost-aware eviction scores blocks by frequency, prefix depth, recompute cost, and recency—preventing long streaming scans from thrashing VRAM.',
+      ],
+      [
+        'NVMe Offload',
+        'Demoted blocks spill from VRAM to pinned Host RAM and Linux io_uring NVMe slots with FNV-1a checksums and predictive child-block prefetching on hit.',
+      ],
+    ],
+  },
+  {
+    title: 'WarpForge',
+    repo: 'WarpForge',
+    slug: 'warpforge',
+    field: 'GPU kernels',
+    domain: 'ai',
+    summary:
+      'From-scratch CUDA LLM inference kernel library spanning tiled GEMM, warp Softmax, fused Add+RMSNorm, RoPE, INT8 GEMM, Flash & Paged Attention.',
+    spec: '8 CUDA kernels · Warp shuffles · Roofline',
+    metrics: ['Fused Add + RMSNorm', 'Online FlashAttention', 'PagedAttention decode'],
+    tags: ['CUDA', 'C++', 'Python'],
+    question: 'How do tiling, warp primitives, and fusion push transformer kernels toward roofline limits?',
+    steps: [
+      [
+        'Tile',
+        'Shared-memory 32×32 SGEMM and INT8 weight GEMM kernels pad shared tiles (+1) to eliminate bank conflicts and cut global HBM traffic.',
+      ],
+      [
+        'Reduce',
+        'Softmax, RMSNorm, and online FlashAttention use warp-shuffle primitives (__shfl_down_sync) to aggregate maxima and norms without materializing O(N²) score matrices.',
+      ],
+      [
+        'Fuse',
+        'Fused residual Add + RMSNorm eliminates an extra HBM pass while block-table PagedAttention decodes directly over non-contiguous KV cache blocks.',
+      ],
+    ],
+  },
+  {
     title: 'FluxSched',
     repo: 'FluxSched',
     slug: 'fluxsched',

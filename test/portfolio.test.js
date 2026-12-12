@@ -22,10 +22,12 @@ test('changing the chunk size preserves work and changes when the first token is
   assert.throws(() => schedule(0), RangeError)
 })
 
-test('all seven walkthroughs have a repository, a stage-synced illustration, and three steps', () => {
+test('all nine walkthroughs have a repository, a stage-synced illustration, and three steps', () => {
   const repos = [
     'Inferloom',
     'GPUTrace',
+    'NeuralCache',
+    'WarpForge',
     'FluxSched',
     'KVM-OP-TEE-Bridge',
     'kraken-fs',
@@ -47,8 +49,10 @@ test('all seven walkthroughs have a repository, a stage-synced illustration, and
   }
   assert.equal(projectIndexBySlug('#project/inferloom'), 0)
   assert.equal(projectIndexBySlug('#project/gputrace'), 1)
-  assert.equal(projectIndexBySlug('#project/fluxsched'), 2)
-  assert.equal(projectIndexBySlug('#kvm-op-tee-bridge'), 3)
+  assert.equal(projectIndexBySlug('#project/neuralcache'), 2)
+  assert.equal(projectIndexBySlug('#project/warpforge'), 3)
+  assert.equal(projectIndexBySlug('#project/fluxsched'), 4)
+  assert.equal(projectIndexBySlug('#kvm-op-tee-bridge'), 5)
   assert.equal(projectIndexBySlug('#project/unknown'), -1)
 })
 
@@ -121,15 +125,15 @@ test('portfolio commands use local actions, history, and safe text output', (t) 
   }
   get('#launch').onclick()
   run('projects')
-  assert.equal(get('#suggestions').children.length, 7)
+  assert.equal(get('#suggestions').children.length, 9)
   get('#suggestions').children[1].onclick()
   assert.equal(get('#console').open, false)
   get('#launch').onclick()
-  run('open 7')
-  assert.deepEqual(opened, [1, 6])
+  run('open 9')
+  assert.deepEqual(opened, [1, 8])
   get('#launch').onclick()
   command.onkeydown({ key: 'ArrowUp', preventDefault() {} })
-  assert.equal(command.value, 'open 7')
+  assert.equal(command.value, 'open 9')
   command.value = 'who'
   command.onkeydown({ key: 'Tab', preventDefault() {} })
   assert.equal(command.value, 'whoami')
@@ -167,7 +171,7 @@ test('SEO metadata, LinkedIn OpenGraph tags, structured data, and static crawler
   assert.equal(ld['@context'], 'https://schema.org')
   assert.equal(ld['@graph'].length, 3)
   assert.equal(ld['@graph'][0].jobTitle, 'System Software Engineer')
-  assert.equal(ld['@graph'][2].itemListElement.length, 7)
+  assert.equal(ld['@graph'][2].itemListElement.length, 9)
   assert.doesNotMatch(ldMatch[1], /75%|200k|200,000|40%|22%|2021/)
 
   for (const asset of ['public/og-card.jpg', 'public/apple-touch-icon.png', 'public/robots.txt', 'public/sitemap.xml', 'public/_headers']) {
